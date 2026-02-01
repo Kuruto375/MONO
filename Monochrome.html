@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MO(NO) - Coming Soon</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & VARIABEL --- */
+        :root {
+            --bg-wall: #dcdcdc;
+            --envelope-paper: #ffffff;
+            --text-black: #000000;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-wall);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            font-family: var(--font-serif);
+        }
+
+        /* --- AMPLOP UTAMA --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 550px; 
+            aspect-ratio: 1.6 / 1; 
+            background-color: var(--envelope-paper);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2); 
+            overflow: hidden;
+        }
+
+        /* --- LIPATAN ATAS (FLAP) dengan Teks "1st EP" --- */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: #f4f4f4; /* Warna background lipatan */
+            /* Gradien agar kelihatan transparan/translucent */
+            background: linear-gradient(to bottom, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.08) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            z-index: 10;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Teks di Lipatan Atas */
+        .flap-text {
+            font-family: var(--font-sans);
+            font-size: 2rem; /* Ukuran besar */
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.15); /* Transparan (Opacity rendah) */
+            letter-spacing: 2px;
+            transform: translateY(-10%); /* Geser sedikit ke atas biar pas di tengah segitiga */
+            pointer-events: none;
+        }
+
+        /* --- LIPATAN SAMPING --- */
+        .side-fold {
+            position: absolute;
+            bottom: 0;
+            width: 50%;
+            height: 100%;
+            background: transparent; 
+            /* Gradient halus untuk efek 3D */
+        }
+        .side-left {
+            left: 0;
+            clip-path: polygon(0 0, 0 100%, 100% 0);
+            background: linear-gradient(to right, rgba(0,0,0,0.05), transparent);
+            z-index: 5;
+        }
+        .side-right {
+            right: 0;
+            clip-path: polygon(100% 0, 0 0, 100% 100%);
+            background: linear-gradient(to left, rgba(0,0,0,0.05), transparent);
+            z-index: 5;
+        }
+
+        /* --- BAGIAN DEPAN --- */
+        .front-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%; 
+            background: transparent;
+            z-index: 20; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* --- JUDUL MO(NO) --- */
+        .title-group {
+            text-align: center;
+            z-index: 30;
+            text-shadow: 1px 1px 0px #fff, -1px -1px 0px #fff, 1px -1px 0px #fff, -1px 1px 0px #fff;
+        }
+
+        .main-title {
+            font-size: 5.5rem;
+            font-weight: 900;
+            line-height: 0.85;
+            color: var(--text-black);
+            letter-spacing: -3px;
+            display: block;
+        }
+
+        .main-title span {
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        /* Teks Coming Soon menggantikan Confidential */
+        .sub-label {
+            font-family: var(--font-sans);
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--text-black);
+            font-weight: 900;
+            margin-top: 5px;
+            display: block;
+            border-top: 3px solid #000;
+            padding-top: 8px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- STEMPEL --- */
+        .copyright-stamp {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 30;
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--text-black);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(-10deg);
+            opacity: 0.8;
+        }
+
+        .stamp-text-top {
+            font-size: 0.55rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--font-sans);
+        }
+
+        .stamp-text-mid {
+            font-size: 0.7rem;
+            font-weight: 900;
+            margin: 2px 0;
+        }
+
+        .stamp-text-bot {
+            font-size: 0.55rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--font-sans);
+            line-height: 1.1;
+        }
+
+        /* Dekorasi luar */
+        .post-mark {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%) rotate(90deg);
+            color: #aaa;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            z-index: 1;
+            white-space: nowrap;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 600px) {
+            .main-title { font-size: 4rem; }
+            .sub-label { font-size: 1rem; letter-spacing: 4px; }
+            .copyright-stamp { width: 80px; height: 80px; bottom: 15px; right: 15px; }
+            .flap-text { font-size: 1.5rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper">
+        
+        <div class="post-mark">Official Dispatch</div>
+
+        <!-- Lipatan Atas dengan Teks "1st EP" Transparan -->
+        <div class="envelope-flap">
+            <div class="flap-text">1st EP</div>
+        </div>
+
+        <div class="side-fold side-left"></div>
+        <div class="side-fold side-right"></div>
+
+        <div class="front-pocket">
+            
+            <!-- Judul -->
+            <div class="title-group">
+                <h1 class="main-title">MO<span>(NO)</span></h1>
+                <!-- Ganti Confidential jadi COMING SOON -->
+                <span class="sub-label">COMING SOON</span>
+            </div>
+
+            <!-- Stempel -->
+            <div class="copyright-stamp">
+                <span class="stamp-text-top">ORFLW Co.</span>
+                <span class="stamp-text-mid">X</span>
+                <span class="stamp-text-bot">BELIEVE<br>BACKSTAGE</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
